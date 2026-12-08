@@ -1,0 +1,29 @@
+<!-- cart.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2>Cart</h2>
+    {% if items %}
+    <table>
+        <tr><th>Dish</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.dish.name }}</td>
+            <td>₹{{ item.dish.price }}</td>
+            <td>
+                <a href="{% url 'update_cart' item.dish.id 'sub' %}" class="btn btn-sm btn-outline">-</a>
+                <strong> {{ item.qty }} </strong>
+                <a href="{% url 'update_cart' item.dish.id 'add' %}" class="btn btn-sm btn-outline">+</a>
+            </td>
+            <td>₹{{ item.subtotal }}</td>
+            <td><a href="{% url 'update_cart' item.dish.id 'remove' %}">Remove</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h3>Total: ₹{{ total }}</h3><br>
+    <a href="{% url 'payment' %}" class="btn">Proceed to Payment</a>
+    {% else %}
+    <p>Cart is empty. <a href="{% url 'services' %}" style="color:var(--primary);">Go to Services</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

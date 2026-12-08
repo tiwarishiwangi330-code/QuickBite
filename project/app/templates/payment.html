@@ -1,0 +1,19 @@
+<!-- payment.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-box">
+    <h2>Payment</h2>
+    <p>Total Payable: <strong>₹{{ total }}</strong></p><br>
+    <form method="POST">{% csrf_token %}
+        <label>Delivery Address</label>
+        <textarea name="address" rows="3" required></textarea>
+        <label>Payment Method</label>
+        <select name="payment_method">
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="COD">Cash on Delivery</option>
+        </select>
+        <button class="btn" type="submit">Complete Payment</button>
+    </form>
+</div>
+{% endblock %}

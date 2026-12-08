@@ -1,0 +1,15 @@
+<!-- invoice.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-box" style="max-width:560px;">
+    <h2>Invoice #{{ order.id }}</h2>
+    <p><small>{{ order.created_at|date:"d M Y, h:i A" }}</small></p><hr style="margin:1rem 0;">
+    <p><strong>User:</strong> {{ order.user.username }}</p>
+    <p><strong>Address:</strong> {{ order.address }}</p>
+    <p><strong>Payment:</strong> {{ order.payment_method }}</p><br>
+    <p><strong>Items:</strong><br>{{ order.items_summary }}</p><br>
+    <h3>Total: ₹{{ order.total_amount }}</h3><br>
+    <button onclick="window.print()" class="btn btn-outline">Print Invoice</button>
+    <a href="{% url 'feedback' %}" class="btn">Give Feedback</a>
+</div>
+{% endblock %}

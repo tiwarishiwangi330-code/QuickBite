@@ -1,0 +1,45 @@
+<!-- services.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="section-head">
+        <span class="eyebrow">All Kitchens</span>
+        <h2 class="section-title">Explore Restaurants ({{ count }})</h2>
+    </div>
+
+    <form method="GET" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:2rem;">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search name or cuisine..." style="max-width:280px; margin:0;">
+    <select name="type" style="max-width:180px; margin:0;">
+        <option value="all" {% if place_type == 'all' %}selected{% endif %}>All (Restaurants & Stalls)</option>
+        <option value="restaurant" {% if place_type == 'restaurant' %}selected{% endif %}>Restaurants Only</option>
+        <option value="stall" {% if place_type == 'stall' %}selected{% endif %}>Food Stalls Only</option>
+    </select>
+    <select name="sort" style="max-width:180px; margin:0;">
+        <option value="" {% if sort == '' %}selected{% endif %}>Sort: Recommended</option>
+        <option value="az" {% if sort == 'az' %}selected{% endif %}>Name: A – Z</option>
+        <option value="za" {% if sort == 'za' %}selected{% endif %}>Name: Z – A</option>
+        <option value="latest" {% if sort == 'latest' %}selected{% endif %}>Newest First</option>
+    </select>
+    <button class="btn" type="submit">Apply Filter</button>
+</form>
+
+    <div class="grid">
+        {% for r in restaurants %}
+        <div class="card">
+            <div class="card-img-wrap">
+                <img src="{{ r.image_url }}" alt="{{ r.name }}">
+                <span class="rating-badge">★ {{ r.rating }}</span>
+                <span class="time-badge">{{ r.delivery_time }}</span>
+            </div>
+            <div class="card-body">
+                <h3>{{ r.name }}</h3>
+                <p class="muted">{{ r.cuisine }} · {{ r.dishes.count }} Dishes</p><br>
+                <a href="{% url 'menu' r.id %}" class="btn btn-sm" style="width:100%; text-align:center;">View Menu</a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="muted">No restaurants match your filter. Add restaurants via <a href="/admin/" style="color:var(--primary); font-weight:700;">Admin</a>.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

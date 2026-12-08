@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero-inner">
+        <span class="hero-tag">Fastest Local Delivery · Zero Hidden Fees</span>
+        <h1>Craving Restaurant-Grade Meals at Home?</h1>
+        <p>Discover curated kitchens with 20+ freshly prepared dishes on every menu. Order in seconds, track your cart live, and get an instant itemized invoice.</p>
+        <div class="hero-actions">
+            <a href="{% url 'services' %}" class="btn">Explore Restaurants</a>
+            <a href="#about" class="btn btn-light">How It Works</a>
+        </div>
+    </div>
+</section>
+
+<div style="padding: 0 5%;">
+    <div class="stats-bar">
+        <div class="stat-item"><h3>28 Mins</h3><p>Average Delivery Time</p></div>
+        <div class="stat-item"><h3>20+ Dishes</h3><p>Curated Per Kitchen</p></div>
+        <div class="stat-item"><h3>100% Sealed</h3><p>Tamper-Proof Packaging</p></div>
+        <div class="stat-item"><h3>4.8 / 5 ★</h3><p>Verified Diner Rating</p></div>
+    </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="container">
+    <div class="two-col">
+        <img class="about-img" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&q=85" alt="Chefs preparing fresh food">
+        <div>
+            <span class="eyebrow">About QuickBite</span>
+            <h2 class="section-title">Real Kitchens. Honest Ingredients. Hot Delivery.</h2>
+            <p class="muted" style="margin-top:0.75rem;">
+                QuickBite was built to bridge neighborhood culinary talent with hungry households. Unlike bloated aggregator lists, every partner kitchen maintains a focused 20+ dish menu cooked fresh to order.
+            </p>
+            <ul class="feature-list">
+                <li><span class="feature-dot">✓</span> Strict daily hygiene & temperature checks on every kitchen</li>
+                <li><span class="feature-dot">✓</span> Direct restaurant menu pricing with zero markup surprises</li>
+                <li><span class="feature-dot">✓</span> Real-time cart customization & instant downloadable invoices</li>
+                <li><span class="feature-dot">✓</span> Verified community feedback displayed transparently</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED RESTAURANTS -->
+<section class="alt-bg">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Top Picks</span>
+            <h2 class="section-title">Featured Partner Restaurants</h2>
+            <p class="section-sub">Explore full 20+ item menus across Indian, Italian, Street Grill, and artisan kitchens.</p>
+        </div>
+        <div class="grid">
+            {% for r in restaurants %}
+            <div class="card">
+                <div class="card-img-wrap">
+                    <img src="{{ r.image_url }}" alt="{{ r.name }}">
+                    <span class="rating-badge">★ {{ r.rating }}</span>
+                    <span class="time-badge">{{ r.delivery_time }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ r.name }}</h3>
+                    <p class="muted">{{ r.cuisine }} · {{ r.dishes.count }} Dishes</p><br>
+                    <a href="{% url 'menu' r.id %}" class="btn btn-sm" style="width:100%; text-align:center;">Browse Full Menu</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="card" style="grid-column: 1 / -1; padding: 2rem; text-align:center;">
+                <h3>No Restaurants Added Yet</h3>
+                <p class="muted" style="margin:0.5rem 0 1rem;">Open the Admin panel to add your first restaurant along with 20+ dishes in one click.</p>
+                <a href="/admin/" class="btn btn-sm">Open Django Admin</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="container">
+    <div class="section-head">
+        <span class="eyebrow">Wall of Love</span>
+        <h2 class="section-title">What Our Diners Say</h2>
+    </div>
+    <div class="grid">
+        {% for f in feedbacks %}
+        <div class="card"><div class="card-body">
+            <p style="color:#f59e0b; font-weight:700; margin-bottom:0.5rem;">{{ f.rating }}.0 ★ Verified Order</p>
+            <p>"{{ f.message }}"</p><br>
+            <strong>— {{ f.name }}</strong>
+        </div></div>
+        {% empty %}
+        <div class="card"><div class="card-body">
+            <p style="color:#f59e0b; font-weight:700; margin-bottom:0.5rem;">5.0 ★ Verified Order</p>
+            <p>"Piping hot food, clean packaging, and super smooth invoice checkout!"</p><br>
+            <strong>— Aarav Sharma</strong>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <p style="color:#f59e0b; font-weight:700; margin-bottom:0.5rem;">5.0 ★ Verified Order</p>
+            <p>"Love how every restaurant has a complete 20+ dish menu with clear categories."</p><br>
+            <strong>— Priya Nair</strong>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <p style="color:#f59e0b; font-weight:700; margin-bottom:0.5rem;">4.8 ★ Verified Order</p>
+            <p>"Fast delivery even during dinner rush. Highly recommend trying the combos."</p><br>
+            <strong>— Kabir Verma</strong>
+        </div></div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Q/A ACCORDION -->
+<section id="qa" class="alt-bg">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Help Center</span>
+            <h2 class="section-title">Frequently Asked Questions (Q/A)</h2>
+        </div>
+        <details open>
+            <summary>How fast will my food arrive? <span>+</span></summary>
+            <p>Most orders are freshly cooked and delivered within 25 to 35 minutes depending on your distance from the kitchen.</p>
+        </details>
+        <details>
+            <summary>How can restaurant owners add 20+ dishes? <span>+</span></summary>
+            <p>Log into <code>/admin/</code>, click <strong>Add Restaurant</strong>, and fill in the 20 pre-loaded dish rows directly below the restaurant details.</p>
+        </details>
+        <details>
+            <summary>What payment options and invoices are supported? <span>+</span></summary>
+            <p>You can pay via UPI, Credit/Debit Card, or Cash on Delivery (COD). Immediately after checkout, an itemized printable Invoice is generated.</p>
+        </details>
+        <details>
+            <summary>Can I modify dish quantities before paying? <span>+</span></summary>
+            <p>Yes! On the Cart page, use the <code>+</code>, <code>-</code>, or <code>Remove</code> buttons anytime to update quantities and live totals.</p>
+        </details>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="container">
+    <div class="section-head">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 class="section-title">Contact & Kitchen Support</h2>
+        <p class="section-sub">Need help with an active delivery, bulk party order, or restaurant onboarding? Reach out anytime.</p>
+    </div>
+    <div class="grid">
+        <div class="card"><div class="card-body">
+            <h3>Customer Helpline</h3>
+            <p class="muted" style="margin-top:0.4rem;">+91 98765 43210<br>Available daily: 9:00 AM – 11:30 PM</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <h3>Email & Partner Desk</h3>
+            <p class="muted" style="margin-top:0.4rem;">support@quickbite.in<br>partners@quickbite.in</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+            <h3>Central Operations Hub</h3>
+            <p class="muted" style="margin-top:0.4rem;">Suite 402, Culinary Plaza, MP Nagar<br>Bhopal, Madhya Pradesh</p>
+        </div></div>
+    </div>
+</section>
+
+<!-- FOOD STALLS SHOWCASE -->
+<section class="container">
+    <div class="section-head">
+        <span class="eyebrow">Street & Chai Corners</span>
+        <h2 class="section-title">Popular Food Stalls</h2>
+        <p class="section-sub">Quick bites, chaat, rolls, and cutting chai stalls—each with 20 menu items.</p>
+    </div>
+    <div class="grid">
+        {% for s in stalls %}
+        <div class="card">
+            <div class="card-img-wrap">
+                <img src="{{ s.image_url }}" alt="{{ s.name }}">
+                <span class="rating-badge">★ {{ s.rating }}</span>
+                <span class="time-badge">{{ s.delivery_time }}</span>
+            </div>
+            <div class="card-body">
+                <span class="badge">Food Stall</span>
+                <h3 style="margin-top:0.4rem;">{{ s.name }}</h3>
+                <p class="muted">{{ s.cuisine }} · {{ s.dishes.count }} Items</p><br>
+                <a href="{% url 'menu' s.id %}" class="btn btn-sm" style="width:100%; text-align:center;">Order From Stall</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

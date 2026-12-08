@@ -1,0 +1,40 @@
+<!-- menu.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div style="background: linear-gradient(rgba(15,18,22,0.75), rgba(15,18,22,0.75)), url('{{ restaurant.image_url }}') center/cover; color:#fff; padding: 3.5rem 6%;">
+    <div style="max-width:1140px; margin:0 auto;">
+        <span class="hero-tag">{{ restaurant.cuisine }}</span>
+        <h1 style="font-size:2.4rem; font-weight:800;">{{ restaurant.name }}</h1>
+        <p style="color:#e2e8f0; margin-top:0.3rem;">★ {{ restaurant.rating }} Rating · {{ restaurant.delivery_time }} Delivery · {{ dishes.count }} Signature Dishes</p>
+    </div>
+</div>
+
+<div class="container">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:2rem;">
+        <a href="{% url 'menu' restaurant.id %}" class="btn btn-sm btn-outline">All Items</a>
+        {% for c in categories %}
+            <a href="?cat={{ c }}" class="btn btn-sm btn-outline">{{ c }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="grid">
+        {% for d in dishes %}
+        <div class="card">
+            <div class="card-img-wrap">
+                <img src="{{ d.image_url }}" alt="{{ d.name }}">
+            </div>
+            <div class="card-body">
+                <span class="badge">{{ d.category }}</span>
+                <h4 style="margin-top:0.5rem;">{{ d.name }}</h4>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.9rem;">
+                    <strong style="font-size:1.1rem;">₹{{ d.price }}</strong>
+                    <a href="{% url 'update_cart' d.id 'add' %}" class="btn btn-sm">+ Add</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="muted">No dishes added yet. Add 20+ dishes under this restaurant in <a href="/admin/" style="color:var(--primary); font-weight:700;">Admin</a>.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
